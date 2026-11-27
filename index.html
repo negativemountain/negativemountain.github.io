@@ -40,6 +40,8 @@ layout: default
   <div class="section__inner">
     <h2 class="section__title" id="music-title"><span class="section__num">01</span> music</h2>
     {%- if releases and releases.size > 0 %}
+    {%- comment -%} Consent notice for the click-to-load Bandcamp players. Must stay visible before the click. {%- endcomment %}
+    <p class="player__consent" id="player-consent">Players load from Bandcamp (USA) only when you press Play. By pressing it you agree that Bandcamp receives your IP address and may set cookies; data protection in the USA may be weaker than in the EU. <a href="{{ '/datenschutz/' | relative_url }}#bandcamp">Details</a></p>
     <div class="releases">
       {%- for release in releases %}
       {% if forloop.first %}{% include release.html release=release featured=true %}{% else %}{% include release.html release=release %}{% endif %}

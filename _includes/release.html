@@ -33,16 +33,14 @@
     {%- if r.bandcamp_id and r.bandcamp_id != "" %}
     {%- capture embed_url -%}https://bandcamp.com/EmbeddedPlayer/{{ r.bandcamp_type | default: 'track' }}={{ r.bandcamp_id }}/size=large/bgcol=1a1917/linkcol=ee4433/tracklist=false/artwork=none/transparent=true/{%- endcapture %}
     <div class="player">
-      <button class="player__button" type="button" data-embed="{{ embed_url | escape }}" data-title="{{ r_title | escape }} by {{ site.data.band.name | escape }} (Bandcamp player)" aria-describedby="consent-{{ r.bandcamp_id | escape }}">
+      <button class="player__button" type="button" data-embed="{{ embed_url | escape }}" data-title="{{ r_title | escape }} by {{ site.data.band.name | escape }} (Bandcamp player)" aria-describedby="player-consent">
         <span class="player__icon" aria-hidden="true"></span>
         <span class="player__text">
           <span class="player__label">Play<span class="visually-hidden"> {{ r_title | escape }}</span></span>
-          <span class="player__note">loads the player from bandcamp.com</span>
+          <span class="player__note">loads from Bandcamp (USA)</span>
         </span>
       </button>
     </div>
-    {%- comment -%} Consent notice shown before the player is loaded (removed by player.js after the click). {%- endcomment %}
-    <p class="player__consent" id="consent-{{ r.bandcamp_id | escape }}">By clicking Play you agree that the player is loaded from Bandcamp (Bandcamp Ventures LLC, USA). Bandcamp then receives your IP address and may set cookies. Your data may be processed in the USA, which may not offer the same level of data protection as the EU. <a href="{{ '/datenschutz/' | relative_url }}#bandcamp">Privacy policy</a> · <a href="https://bandcamp.com/privacy">Bandcamp privacy policy</a></p>
     {%- endif %}
     {%- if r.bandcamp_url and r.bandcamp_url != "" %}
     <a class="release__link" href="{{ r.bandcamp_url | escape }}">Listen &amp; buy on Bandcamp <span aria-hidden="true">→</span></a>
