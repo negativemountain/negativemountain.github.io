@@ -49,6 +49,9 @@
   --gutter: clamp(16px, 4.5vw, 56px);
   --section-space: clamp(4rem, 8vw, 6.5rem);
   --topbar-h: 3.25rem;
+  /* side padding for full-width bars (top bar, footer) so their content
+     lines up with the centred content column */
+  --edge: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter)));
 }
 
 /* ---------- Base ---------- */
@@ -139,12 +142,14 @@ main:focus { outline: none; }
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
   padding: 0 0.15em;
+  color: var(--text);
   cursor: help;
 }
 .section--light .placeholder,
 .page .placeholder {
   --ph: #a77a00;
   --ph-stripe: rgba(214, 160, 0, 0.28);
+  color: var(--paper-ink);
 }
 
 /* Empty photo / missing cover */
@@ -154,6 +159,11 @@ main:focus { outline: none; }
   padding: 1rem;
   text-align: center;
   border: 2px dashed var(--ph);
+}
+/* (chained selectors so the stripes beat the plain .photo / .release__cover background) */
+.placeholder-tile,
+.photo.placeholder-tile,
+.release__cover.placeholder-tile {
   background:
     repeating-linear-gradient(-45deg, var(--ph-stripe) 0 8px, transparent 8px 16px),
     var(--ink-2);
@@ -176,8 +186,9 @@ main:focus { outline: none; }
   font-size: 0.75rem;
   letter-spacing: 0.04em;
   text-align: center;
+  text-wrap: balance;
 }
-.draft-banner .placeholder { --ph: #1b1a18; --ph-stripe: rgba(27, 26, 24, 0.15); }
+.draft-banner .placeholder { --ph: #1b1a18; --ph-stripe: rgba(27, 26, 24, 0.15); color: inherit; }
 
 /* ---------- Top bar ---------- */
 .topbar {
@@ -189,7 +200,7 @@ main:focus { outline: none; }
   align-items: center;
   gap: 1rem;
   min-height: var(--topbar-h);
-  padding: 0.5rem var(--gutter);
+  padding: 0.5rem var(--edge);
   background: rgba(14, 13, 12, 0.86);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
@@ -372,16 +383,24 @@ main:focus { outline: none; }
 }
 .release__body { grid-area: body; min-width: 0; }
 .release__meta {
+  /* Every item gets a "/" in front of it. The row is shifted left by the
+     width of one separator and that strip is clipped away, so an item that
+     wraps to a new line never starts with a dangling "/". */
+  --sep: 3.2em;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.25rem 0.9rem;
-  margin: 0 0 0.75rem;
+  row-gap: 0.25rem;
+  margin: 0 0 0.75rem calc(-1 * var(--sep));
+  clip-path: inset(0 0 0 var(--sep));
   font-size: 0.72rem;
   color: var(--muted);
 }
-.release__meta > span:not(.release__new) + span::before { content: "/"; margin-right: 0.9rem; color: var(--accent); }
+.release__meta > span::before { content: "/"; display: inline-block; width: var(--sep); text-align: center; color: var(--accent); }
+.release__meta > .release__new::before { content: none; }
+.release__meta > .release__new + span::before { content: ""; width: 1.25em; }
 .release__new {
+  margin-left: var(--sep);
   padding: 0.15rem 0.5rem;
   background: var(--accent);
   color: #fff;
@@ -567,7 +586,7 @@ a.show__link:hover { border-color: var(--accent); color: var(--text); background
 .footer {
   display: grid;
   gap: 1.5rem;
-  padding: 2.5rem var(--gutter) 3rem;
+  padding: 2.5rem var(--edge) 3rem;
   border-top: 1px solid var(--line);
   font-size: 0.7rem;
   color: var(--muted);
@@ -583,7 +602,7 @@ a.show__link:hover { border-color: var(--accent); color: var(--text); background
   letter-spacing: 0;
   color: var(--text);
 }
-.footer__links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0; padding: 0; list-style: none; }
+.footer__links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1.5rem; margin: 0; padding: 0; list-style: none; }
 .footer__links a { text-decoration: none; display: inline-block; padding: 0.3rem 0; }
 .footer__links a:hover { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); }
 
@@ -597,8 +616,10 @@ a.show__link:hover { border-color: var(--accent); color: var(--text); background
   padding-bottom: 1rem;
   border-bottom: 1px solid var(--paper-ink);
   font-weight: 800;
-  font-size: clamp(2.2rem, 7vw, 3.8rem);
+  font-size: clamp(1.9rem, 7vw, 3.8rem);
   letter-spacing: -0.045em;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 .prose { overflow-wrap: break-word; }
 .prose h2 { margin: 2.5rem 0 0.75rem; font-size: 1.35rem; letter-spacing: -0.01em; }
@@ -638,7 +659,6 @@ a.show__link:hover { border-color: var(--accent); color: var(--text); background
     gap: 2rem clamp(2rem, 4vw, 3.5rem);
     padding: clamp(1.5rem, 3vw, 2.5rem);
   }
-  .release--featured .release__body { padding-top: 0.5rem; }
 
   .about { grid-template-columns: 1.7fr 1fr; gap: clamp(3rem, 7vw, 6rem); align-items: start; }
 

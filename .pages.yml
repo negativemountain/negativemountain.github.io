@@ -51,6 +51,10 @@ content:
         label: Big top image
         description: The large photo at the top of the page. Use a wide, high-quality photo.
         type: image
+      - name: hero_alt
+        label: Big top image description (for blind visitors)
+        description: Describe what the photo shows in one sentence.
+        type: string
       - name: bio_lead
         label: Bio – first sentence
         description: Short intro shown above the longer bio.

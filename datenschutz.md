@@ -1,5 +1,6 @@
 ---
 layout: page
+lang: de
 title: Datenschutzerklärung
 permalink: /datenschutz/
 ---

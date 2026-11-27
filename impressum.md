@@ -1,5 +1,6 @@
 ---
 layout: page
+lang: de
 title: Impressum
 permalink: /impressum/
 ---

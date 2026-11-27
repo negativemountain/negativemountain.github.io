@@ -17,7 +17,7 @@ layout: default
 <!-- ===== HERO ===== -->
 <section class="hero" aria-labelledby="hero-title">
   {%- if band.hero_image and band.hero_image != "" %}
-  <img class="hero__image" src="{{ band.hero_image | relative_url }}" alt="" width="2000" height="980" fetchpriority="high" decoding="async">
+  <img class="hero__image" src="{{ band.hero_image | relative_url }}" alt="{{ band.hero_alt | default: '' | escape }}" width="2000" height="980" fetchpriority="high" decoding="async">
   {%- endif %}
   <div class="hero__inner">
     <p class="hero__meta">
