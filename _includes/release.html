@@ -1,0 +1,49 @@
+{%- comment -%}
+  One release card. Usage: {% include release.html release=release featured=true %}
+  The Bandcamp player is click-to-load: nothing is requested from bandcamp.com
+  until the visitor presses "Play" (see assets/js/player.js).
+{%- endcomment -%}
+{%- assign r = include.release -%}
+{%- assign r_title = r.title | default: "" | append: "" -%}
+<article class="release{% if include.featured %} release--featured{% endif %}">
+  <div class="release__art">
+    {%- if r.cover and r.cover != "" %}
+    <img class="release__cover" src="{{ r.cover | relative_url }}" alt="{{ r.cover_alt | default: r_title | escape }}" width="900" height="1200" loading="lazy" decoding="async">
+    {%- else %}
+    <div class="release__cover placeholder-tile" role="img" aria-label="Cover placeholder">
+      <span class="placeholder-tile__label">cover placeholder</span>
+    </div>
+    {%- endif %}
+  </div>
+
+  <div class="release__body">
+    <p class="release__meta">
+      {%- if include.featured %}<span class="release__new">latest</span>{% endif -%}
+      {%- if r.kind and r.kind != "" %}<span>{% include text.html value=r.kind %}</span>{% endif -%}
+      {%- if r.date and r.date != "" %}<span><time datetime="{{ r.date | date: '%Y-%m-%d' }}">{{ r.date | date: "%-d %B %Y" }}</time></span>{% endif -%}
+      {%- if r.length and r.length != "" %}<span>{% include text.html value=r.length %}</span>{% endif -%}
+    </p>
+    <h3 class="release__title">{% include text.html value=r.title %}</h3>
+    {%- if r.quote and r.quote != "" %}
+    <blockquote class="release__quote"><p>{% include text.html value=r.quote %}</p></blockquote>
+    {%- endif %}
+  </div>
+
+  <div class="release__actions">
+    {%- if r.bandcamp_id and r.bandcamp_id != "" %}
+    {%- capture embed_url -%}https://bandcamp.com/EmbeddedPlayer/{{ r.bandcamp_type | default: 'track' }}={{ r.bandcamp_id }}/size=large/bgcol=1a1917/linkcol=ee4433/tracklist=false/artwork=none/transparent=true/{%- endcapture %}
+    <div class="player">
+      <button class="player__button" type="button" data-embed="{{ embed_url | escape }}" data-title="{{ r_title | escape }} by {{ site.data.band.name | escape }} (Bandcamp player)">
+        <span class="player__icon" aria-hidden="true"></span>
+        <span class="player__text">
+          <span class="player__label">Play<span class="visually-hidden"> {{ r_title | escape }}</span></span>
+          <span class="player__note">loads the Bandcamp player (bandcamp.com)</span>
+        </span>
+      </button>
+    </div>
+    {%- endif %}
+    {%- if r.bandcamp_url and r.bandcamp_url != "" %}
+    <a class="release__link" href="{{ r.bandcamp_url | escape }}">Listen &amp; buy on Bandcamp <span aria-hidden="true">→</span></a>
+    {%- endif %}
+  </div>
+</article>

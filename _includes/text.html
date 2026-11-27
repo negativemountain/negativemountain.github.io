@@ -1,0 +1,17 @@
+{%- comment -%}
+  Prints a text value from the _data files.
+  Values that START with "[" are placeholders and get highlighted.
+  Usage:  {% include text.html value=band.tagline %}
+          {% include text.html value=band.bio markdown=true %}   (allows paragraphs, links, *italic*)
+{%- endcomment -%}
+{%- assign _t = include.value | default: "" | append: "" | strip -%}
+{%- assign _t_first = _t | slice: 0 -%}
+{%- if _t_first == "[" -%}
+  {%- if include.markdown -%}<p>{%- endif -%}
+  <span class="placeholder" title="Placeholder: replace this in the editor">{{ _t | escape }}</span>
+  {%- if include.markdown -%}</p>{%- endif -%}
+{%- elsif include.markdown -%}
+  {{- _t | markdownify -}}
+{%- else -%}
+  {{- _t | escape -}}
+{%- endif -%}

@@ -1,0 +1,163 @@
+---
+layout: default
+---
+{%- comment -%}
+  Homepage. ALL content comes from the files in _data/ (edited in the CMS):
+    band.yml      name, tagline, bio, members, email, socials ...
+    releases.yml  music section
+    shows.yml     shows section
+    photos.yml    photo grid
+  Text in [square brackets] is a placeholder and is highlighted on the page.
+{%- endcomment -%}
+{%- assign band = site.data.band -%}
+{%- assign releases = site.data.releases.releases -%}
+{%- assign shows = site.data.shows.shows -%}
+{%- assign photos = site.data.photos.photos %}
+
+<!-- ===== HERO ===== -->
+<section class="hero" aria-labelledby="hero-title">
+  {%- if band.hero_image and band.hero_image != "" %}
+  <img class="hero__image" src="{{ band.hero_image | relative_url }}" alt="" width="2000" height="980" fetchpriority="high" decoding="async">
+  {%- endif %}
+  <div class="hero__inner">
+    <p class="hero__meta">
+      {%- if band.location and band.location != "" %}<span>{% include text.html value=band.location %}</span>{% endif -%}
+      {%- if band.lineup and band.lineup != "" %}<span>{% include text.html value=band.lineup %}</span>{% endif -%}
+    </p>
+    <h1 class="hero__title" id="hero-title">{% include text.html value=band.name %}</h1>
+    {%- if band.tagline and band.tagline != "" %}
+    <p class="hero__tagline">{% include text.html value=band.tagline %}</p>
+    {%- endif %}
+    <div class="hero__actions">
+      <a class="button button--accent" href="#music">Listen</a>
+      <a class="button" href="#shows">Shows</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 01 MUSIC ===== -->
+<section class="section" id="music" aria-labelledby="music-title">
+  <div class="section__inner">
+    <h2 class="section__title" id="music-title"><span class="section__num">01</span> music</h2>
+    {%- if releases and releases.size > 0 %}
+    <div class="releases">
+      {%- for release in releases %}
+      {% if forloop.first %}{% include release.html release=release featured=true %}{% else %}{% include release.html release=release %}{% endif %}
+      {%- endfor %}
+    </div>
+    {%- endif %}
+    {%- for social in band.socials %}{% if social.label == "Bandcamp" and social.url != "" %}
+    <p class="section__more"><a href="{{ social.url | escape }}">All music on Bandcamp <span aria-hidden="true">→</span></a></p>
+    {%- endif %}{% endfor %}
+  </div>
+</section>
+
+<!-- ===== 02 ABOUT ===== -->
+<section class="section section--light" id="about" aria-labelledby="about-title">
+  <div class="section__inner">
+    <h2 class="section__title" id="about-title"><span class="section__num">02</span> about</h2>
+    <div class="about">
+      <div class="about__text">
+        {%- if band.bio_lead and band.bio_lead != "" %}
+        <p class="about__lead">{% include text.html value=band.bio_lead %}</p>
+        {%- endif %}
+        <div class="about__bio">{% include text.html value=band.bio markdown=true %}</div>
+      </div>
+      {%- if band.members and band.members.size > 0 %}
+      <div class="about__side">
+        <h3 class="label">line-up</h3>
+        <ul class="members">
+          {%- for member in band.members %}
+          <li>
+            <span class="members__name">{% include text.html value=member.name %}</span>
+            <span class="members__role">{% include text.html value=member.role %}</span>
+          </li>
+          {%- endfor %}
+        </ul>
+      </div>
+      {%- endif %}
+    </div>
+  </div>
+</section>
+
+<!-- ===== 03 SHOWS ===== -->
+<section class="section" id="shows" aria-labelledby="shows-title">
+  <div class="section__inner">
+    <h2 class="section__title" id="shows-title"><span class="section__num">03</span> shows</h2>
+    {%- if shows and shows.size > 0 %}
+    <ul class="shows">
+      {%- for show in shows %}
+      <li class="show">
+        <time class="show__date" datetime="{{ show.date | date: '%Y-%m-%d' }}">{{ show.date | date: "%d.%m.%Y" }}</time>
+        <span class="show__city">{% include text.html value=show.city %}</span>
+        <span class="show__venue">
+          {% include text.html value=show.venue %}
+          {%- if show.with and show.with != "" %}<span class="show__with">{% include text.html value=show.with %}</span>{% endif %}
+        </span>
+        {%- assign link_label = show.link_label | default: "Info" %}
+        {%- if show.link and show.link != "" %}
+        <a class="show__link" href="{{ show.link | escape }}">{% include text.html value=link_label %}<span aria-hidden="true"> ↗</span></a>
+        {%- else %}
+        <span class="show__link show__link--none">{% include text.html value=link_label %}</span>
+        {%- endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    {%- unless shows and shows.size > 0 %}
+    <p class="shows__empty">{% include text.html value=band.shows_empty_text %}</p>
+    {%- endunless %}
+  </div>
+</section>
+
+<!-- ===== 04 PHOTOS ===== -->
+<section class="section section--flush" id="photos" aria-labelledby="photos-title">
+  <div class="section__inner">
+    <h2 class="section__title" id="photos-title"><span class="section__num">04</span> photos</h2>
+  </div>
+  {%- if photos and photos.size > 0 %}
+  <div class="photos">
+    {%- for photo in photos %}
+    {%- assign photo_size = photo.size | default: "normal" %}
+    {%- if photo.image and photo.image != "" %}
+    <figure class="photo photo--{{ photo_size }}">
+      <img src="{{ photo.image | relative_url }}" alt="{{ photo.alt | escape }}" loading="lazy" decoding="async">
+    </figure>
+    {%- else %}
+    <figure class="photo photo--{{ photo_size }} placeholder-tile">
+      <figcaption class="placeholder-tile__label">photo placeholder{% if photo.alt and photo.alt != "" %}<br><span>{{ photo.alt | escape }}</span>{% endif %}</figcaption>
+    </figure>
+    {%- endif %}
+    {%- endfor %}
+  </div>
+  {%- endif %}
+  {%- if band.photo_credit and band.photo_credit != "" %}
+  <p class="photos__credit">Photos: {% include text.html value=band.photo_credit %}</p>
+  {%- endif %}
+</section>
+
+<!-- ===== 05 CONTACT ===== -->
+<section class="section section--light" id="contact" aria-labelledby="contact-title">
+  <div class="section__inner">
+    <h2 class="section__title" id="contact-title"><span class="section__num">05</span> contact</h2>
+    <div class="contact">
+      <div>
+        <p class="label">booking &amp; press</p>
+        {%- assign email = band.email | default: "" | strip %}
+        {%- assign email_first = email | slice: 0 %}
+        {%- if email_first == "[" %}
+        <p class="contact__email">{% include text.html value=email %}</p>
+        {%- elsif email != "" %}
+        <p class="contact__email"><a href="mailto:{{ email | escape }}">{{ email | escape }}</a></p>
+        {%- endif %}
+      </div>
+      {%- if band.socials and band.socials.size > 0 %}
+      <ul class="socials">
+        {%- for social in band.socials %}{% if social.url and social.url != "" %}
+        <li><a href="{{ social.url | escape }}" rel="me noopener">{% include text.html value=social.label %}</a></li>
+        {%- endif %}{% endfor %}
+      </ul>
+      {%- endif %}
+    </div>
+  </div>
+</section>

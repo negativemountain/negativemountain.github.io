@@ -1,0 +1,317 @@
+# Pages CMS configuration (https://pagescms.org/docs/configuration/)
+# The band edits the website at https://app.pagescms.org
+
+media:
+  input: images
+  output: /images
+  categories: [image]
+  rename: safe
+
+settings:
+  content:
+    # Keep any keys that are not listed below instead of deleting them on save.
+    merge: true
+
+content:
+  # ---------------------------------------------------------------- Band info
+  - name: band
+    label: Band info
+    type: file
+    path: _data/band.yml
+    operations:
+      delete: false
+    fields:
+      - name: name
+        label: Band name
+        type: string
+        required: true
+      - name: wordmark
+        label: Wordmark
+        description: The stylised name shown as the logo text, e.g. (−) mountain
+        type: string
+      - name: location
+        label: Location
+        description: e.g. Berlin / Rome
+        type: string
+      - name: lineup
+        label: Line-up
+        description: Short word for the line-up, e.g. duo
+        type: string
+      - name: tagline
+        label: Tagline
+        description: One short line shown big at the top of the page.
+        type: string
+      - name: description
+        label: Description for search engines
+        description: One or two sentences. Shown by Google and when the link is shared in chats.
+        type: text
+        options:
+          maxlength: 300
+      - name: hero_image
+        label: Big top image
+        description: The large photo at the top of the page. Use a wide, high-quality photo.
+        type: image
+      - name: bio_lead
+        label: Bio – first sentence
+        description: Short intro shown above the longer bio.
+        type: text
+      - name: bio
+        label: Bio
+        description: Two or three short paragraphs. Leave an empty line between paragraphs.
+        type: text
+      - name: members
+        label: Members
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: "{name} – {role}"
+        fields:
+          - name: name
+            label: Name
+            type: string
+          - name: role
+            label: Instrument / role
+            type: string
+      - name: email
+        label: Contact / booking email
+        type: string
+      - name: shows_empty_text
+        label: Text when there are no shows
+        description: Shown in the Shows section when the show list is empty.
+        type: text
+      - name: photo_credit
+        label: Photo credit
+        description: Name of the photographer(s).
+        type: string
+      - name: socials
+        label: Social links
+        description: Links shown in the header/footer. Use the full address starting with https://
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{label}"
+        fields:
+          - name: label
+            label: Name
+            description: e.g. Bandcamp, Instagram, YouTube
+            type: string
+            required: true
+          - name: url
+            label: Link
+            type: string
+            required: true
+            pattern:
+              regex: "^https?://"
+              message: "Start the link with https://"
+
+  # ----------------------------------------------------------------- Releases
+  - name: releases
+    label: Releases
+    type: file
+    path: _data/releases.yml
+    operations:
+      delete: false
+    fields:
+      - name: releases
+        label: Releases
+        description: Newest release first. Drag the entries to change the order.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title} ({kind}, {date})"
+        fields:
+          - name: title
+            label: Title
+            description: Exactly as on Bandcamp.
+            type: string
+            required: true
+          - name: kind
+            label: Kind
+            type: select
+            required: true
+            options:
+              values: [Single, EP, Album]
+          - name: date
+            label: Release date
+            type: date
+            required: true
+            options:
+              format: yyyy-MM-dd
+          - name: length
+            label: Length
+            description: "Total running time as minutes:seconds, e.g. 6:51 (for albums e.g. 42:10)."
+            type: string
+            pattern:
+              regex: "^([0-9]+:)?[0-9]{1,2}:[0-9]{2}$"
+              message: "Use minutes:seconds, e.g. 6:51"
+          - name: quote
+            label: Quote / short description
+            description: A line from the Bandcamp description, shown with the release.
+            type: text
+          - name: cover
+            label: Cover image
+            description: Square image. Upload it into the "covers" folder.
+            type: image
+            options:
+              path: images/covers
+          - name: cover_alt
+            label: Cover description (for blind visitors)
+            description: Describe what the cover shows in one sentence.
+            type: string
+          - name: bandcamp_type
+            label: Bandcamp type
+            description: "\"track\" for a single song page (bandcamp.com/track/…), \"album\" for an EP or album page (bandcamp.com/album/…)."
+            type: select
+            required: true
+            options:
+              values: [track, album]
+          - name: bandcamp_id
+            label: Bandcamp ID (for the player)
+            description: "Only digits. On the Bandcamp page click Share/Embed → Embed this track (or album), pick any style, and copy the number after \"track=\" or \"album=\" in the code, e.g. track=1303791469 → 1303791469."
+            type: string
+            pattern:
+              regex: "^[0-9]*$"
+              message: "Only digits, e.g. 1303791469"
+          - name: bandcamp_url
+            label: Bandcamp link
+            description: The address of the release page, e.g. https://negativemountain.bandcamp.com/track/tyrant
+            type: string
+            pattern:
+              regex: "^https://"
+              message: "Start the link with https://"
+
+  # -------------------------------------------------------------------- Shows
+  - name: shows
+    label: Shows
+    type: file
+    path: _data/shows.yml
+    operations:
+      delete: false
+    fields:
+      - name: shows
+        label: Upcoming shows
+        description: Soonest show first. Delete a show after it has happened.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{date} – {city}, {venue}"
+        fields:
+          - name: date
+            label: Date
+            type: date
+            required: true
+            options:
+              format: yyyy-MM-dd
+          - name: city
+            label: City
+            type: string
+            required: true
+          - name: venue
+            label: Venue
+            type: string
+            required: true
+          - name: with
+            label: With
+            description: Other bands on the bill (optional), e.g. w/ Some Band
+            type: string
+          - name: link
+            label: Ticket / info link
+            description: Optional. Full address starting with https://
+            type: string
+          - name: link_label
+            label: Link text
+            description: e.g. Tickets, Info, Facebook event
+            type: string
+
+  # ------------------------------------------------------------------- Photos
+  - name: photos
+    label: Photos
+    type: file
+    path: _data/photos.yml
+    operations:
+      delete: false
+    fields:
+      - name: photos
+        label: Photos
+        description: Shown as a grid. Drag the entries to change the order.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{alt}"
+        fields:
+          - name: image
+            label: Photo
+            description: Upload it into the "photos" folder.
+            type: image
+            options:
+              path: images/photos
+          - name: alt
+            label: Photo description (for blind visitors)
+            description: Describe what is in the photo in one sentence.
+            type: string
+          - name: size
+            label: Size in the grid
+            description: normal = one square tile, tall = two tiles high, wide = two tiles wide.
+            type: select
+            required: true
+            options:
+              values: [normal, tall, wide]
+
+  # ------------------------------------------------------------- Legal pages
+  - name: legal
+    label: Legal pages
+    type: group
+    items:
+      - name: impressum
+        label: Impressum
+        type: file
+        path: impressum.md
+        operations:
+          delete: false
+        fields:
+          - name: layout
+            type: string
+            hidden: true
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: permalink
+            type: string
+            hidden: true
+          - name: body
+            label: Text
+            description: Replace everything in [square brackets] with the real details.
+            type: rich-text
+            options:
+              format: markdown
+              media: false
+      - name: datenschutz
+        label: Datenschutz (privacy policy)
+        type: file
+        path: datenschutz.md
+        operations:
+          delete: false
+        fields:
+          - name: layout
+            type: string
+            hidden: true
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: permalink
+            type: string
+            hidden: true
+          - name: body
+            label: Text
+            description: Replace everything in [square brackets] with the real details.
+            type: rich-text
+            options:
+              format: markdown
+              media: false

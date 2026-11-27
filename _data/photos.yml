@@ -1,0 +1,14 @@
+# Photo grid. size: normal, tall or wide.
+photos:
+  - image: /images/photos/live-red.jpg
+    alt: "negative mountain live on stage under red light: drummer behind the kit, guitarist singing into the microphone"
+    size: tall
+  - image: /images/photos/tunnel.jpg
+    alt: "The two members of negative mountain leaning against the walls of a brick tunnel, black and white"
+    size: wide
+  - image: ""
+    alt: "[Photo]"
+    size: normal
+  - image: ""
+    alt: "[Photo]"
+    size: normal

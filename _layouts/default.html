@@ -1,0 +1,87 @@
+{%- assign band = site.data.band -%}
+{%- if page.title and page.url != "/" -%}
+  {%- capture page_title -%}{{ page.title }} · {{ band.name }}{%- endcapture -%}
+{%- else -%}
+  {%- assign page_title = band.name -%}
+{%- endif -%}
+{%- assign page_description = page.description | default: band.description | strip_html | strip_newlines -%}
+<!doctype html>
+<html lang="{{ page.lang | default: site.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page_title | escape }}</title>
+  <meta name="description" content="{{ page_description | escape }}">
+  {%- if site.draft or page.noindex %}
+  <meta name="robots" content="noindex">
+  {%- endif %}
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+
+  <!-- Open Graph: the preview card shown when the link is shared -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ band.name | escape }}">
+  <meta property="og:title" content="{{ page_title | escape }}">
+  <meta property="og:description" content="{{ page_description | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  {%- if band.hero_image and band.hero_image != "" %}
+  <meta property="og:image" content="{{ band.hero_image | absolute_url }}">
+  <meta name="twitter:card" content="summary_large_image">
+  {%- endif %}
+
+  <meta name="theme-color" content="#0e0d0c">
+  <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon.png' | relative_url }}">
+
+  <!-- Fonts are self-hosted (assets/fonts), no requests to Google -->
+  <link rel="preload" href="{{ '/assets/fonts/lexend-latin-800-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/lexend-latin-300-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <script src="{{ '/assets/js/player.js' | relative_url }}" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+{%- if site.draft %}
+<div class="draft-banner" role="note">
+  <strong>Draft</strong> — <span class="placeholder placeholder--sample">highlighted</span> text is placeholder content
+</div>
+{%- endif %}
+
+<header class="topbar">
+  <a class="topbar__mark" href="{{ '/' | relative_url }}" aria-label="{{ band.name | escape }}, home">{{ band.wordmark | default: band.name | escape }}</a>
+  <nav class="topbar__nav" aria-label="Main">
+    <a href="{{ '/#music' | relative_url }}">music</a>
+    <a href="{{ '/#about' | relative_url }}">about</a>
+    <a href="{{ '/#shows' | relative_url }}">shows</a>
+    <a href="{{ '/#photos' | relative_url }}">photos</a>
+    <a href="{{ '/#contact' | relative_url }}">contact</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+{{ content }}
+</main>
+
+<footer class="footer">
+  <div class="footer__brand">
+    {% include emblem.svg %}
+    <div>
+      <p class="footer__mark">{{ band.wordmark | default: band.name | escape }}</p>
+      <p>{{ band.name | escape }} · {% include text.html value=band.location %}</p>
+    </div>
+  </div>
+  {%- if band.socials and band.socials.size > 0 %}
+  <ul class="footer__links" aria-label="Elsewhere">
+    {%- for social in band.socials %}{% if social.url and social.url != "" %}
+    <li><a href="{{ social.url | escape }}" rel="me noopener">{% include text.html value=social.label %}</a></li>
+    {%- endif %}{% endfor %}
+  </ul>
+  {%- endif %}
+  <ul class="footer__links footer__links--legal" aria-label="Legal">
+    <li><a href="{{ '/impressum/' | relative_url }}">Impressum</a></li>
+    <li><a href="{{ '/datenschutz/' | relative_url }}">Datenschutz</a></li>
+    <li>© {{ site.time | date: "%Y" }} {{ band.name | escape }}</li>
+  </ul>
+</footer>
+</body>
+</html>

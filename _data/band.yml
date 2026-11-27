@@ -1,0 +1,26 @@
+# General band info. Text in [square brackets] is a PLACEHOLDER and is shown
+# highlighted on the site until it is replaced with real text.
+name: negative mountain
+wordmark: "(−) mountain"
+location: Berlin / Rome
+lineup: duo
+tagline: "Under the surface, something colossal lies…"
+description: "negative mountain: duo from Berlin/Rome creating post-rock/stoner soundscapes and minimalist epic noise."
+hero_image: /images/hero.jpg
+bio_lead: Duo from Berlin/Rome creating post-rock/stoner soundscapes and minimalist epic noise.
+bio: "[Bio goes here: how the band started, what the music sounds like, what's coming next. Two or three short paragraphs is plenty.]"
+members:
+  - name: "[Member name]"
+    role: "[Instrument]"
+  - name: "[Member name]"
+    role: "[Instrument]"
+email: "[booking@example.com]"
+shows_empty_text: More dates soon. Follow @negativemountain on Instagram for announcements.
+photo_credit: "[Photographer name]"
+socials:
+  - label: Bandcamp
+    url: https://negativemountain.bandcamp.com/
+  - label: Instagram
+    url: https://www.instagram.com/negativemountain
+  - label: YouTube
+    url: https://www.youtube.com/@negativemountain

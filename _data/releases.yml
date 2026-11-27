@@ -1,0 +1,33 @@
+# Releases, newest first. bandcamp_id: Bandcamp > Share/Embed > Embed this track/album,
+# the number after "track=" or "album=".
+releases:
+  - title: Alioth x Atacama
+    kind: Single
+    date: 2026-06-22
+    length: "15:48"
+    quote: "In the sky above you, vast and eternal, one star shining brighter than them all, guiding you… where?"
+    cover: /images/covers/alioth-x-atacama.jpg
+    cover_alt: "Cover art: hand-drawn inverted triangle inside a circle, with the text (-) mountain"
+    bandcamp_type: track
+    bandcamp_id: "3222319424"
+    bandcamp_url: https://negativemountain.bandcamp.com/track/alioth-x-atacama
+  - title: tyrant.
+    kind: Single
+    date: 2026-05-26
+    length: "6:51"
+    quote: "be loved by some, or feared by all"
+    cover: /images/covers/tyrant.jpg
+    cover_alt: "Cover art: a small glowing screen on a dark tiled floor"
+    bandcamp_type: track
+    bandcamp_id: "1303791469"
+    bandcamp_url: https://negativemountain.bandcamp.com/track/tyrant
+  - title: Alpine [Treads] Threats
+    kind: Single
+    date: 2026-04-17
+    length: "5:18"
+    quote: "…crossing the Alps, riding enormous beasts of war…"
+    cover: /images/covers/alpine-treads-threats.jpg
+    cover_alt: "Cover art: hand-drawn inverted triangle inside a circle, with the text (-) mountain"
+    bandcamp_type: track
+    bandcamp_id: "815195073"
+    bandcamp_url: https://negativemountain.bandcamp.com/track/alpine-treads-threats
