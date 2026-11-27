@@ -11,7 +11,7 @@ layout: default
 {%- endcomment -%}
 {%- assign band = site.data.band -%}
 {%- assign releases = site.data.releases.releases | sort: "date", "first" | reverse -%}
-{%- assign shows = site.data.shows.shows -%}
+{%- assign shows = site.data.shows.shows | sort: "date", "last" -%}
 {%- assign photos = site.data.photos.photos %}
 
 <!-- ===== HERO ===== -->
