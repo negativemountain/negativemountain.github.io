@@ -1,0 +1,16 @@
+---
+layout: default
+---
+{%- comment -%}
+  Simple text page (Impressum, Datenschutz, ...).
+  Front matter: title (required), lang (optional, e.g. "de").
+{%- endcomment %}
+<article class="section section--light page">
+  <div class="page__inner">
+    <p class="page__back"><a href="{{ '/' | relative_url }}">← back to the homepage</a></p>
+    <h1 class="page__title">{{ page.title | escape }}</h1>
+    <div class="prose">
+      {{ content }}
+    </div>
+  </div>
+</article>
