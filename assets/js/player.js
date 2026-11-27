@@ -14,6 +14,8 @@
     iframe.setAttribute("allow", "autoplay");
     var player = button.parentNode;
     player.classList.add("is-loaded");
+    var notice = document.getElementById(button.getAttribute("aria-describedby"));
+    if (notice) notice.remove();
     player.replaceChild(iframe, button);
     iframe.focus();
   });

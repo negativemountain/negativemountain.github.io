@@ -26,9 +26,17 @@ Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse lie
 
 Diese Website setzt keine Cookies und verwendet keine Analyse- oder Tracking-Dienste. Schriftarten werden direkt von dieser Website geladen; es werden dafür keine Verbindungen zu Drittanbietern (z. B. Google Fonts) aufgebaut.
 
-## 4. Bandcamp-Player
+## 4. Bandcamp-Player {#bandcamp}
 
-Auf dieser Website können Sie Musik über einen eingebetteten Player von Bandcamp abspielen. Der Player wird erst geladen, wenn Sie ihn aktiv anklicken. Erst dann wird eine Verbindung zu Servern von Bandcamp hergestellt, und Bandcamp erhält Daten wie Ihre IP-Adresse und die Information, dass Sie diese Seite besucht haben; Bandcamp kann dabei auch Cookies setzen. Rechtsgrundlage ist Ihre Einwilligung durch den Klick (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Dabei können Daten in die USA übermittelt werden. Details: [Datenschutzerklärung von Bandcamp](https://bandcamp.com/privacy).
+Auf dieser Website können Sie unsere Musik über einen eingebetteten Player von Bandcamp anhören. Anbieter ist die Bandcamp Ventures LLC, USA (Kontakt laut Bandcamp: support@bandcamp.com).
+
+Der Player wird **nicht automatisch** geladen. Stattdessen sehen Sie zunächst nur eine Schaltfläche „Play“ mit einem Hinweis zur Datenübermittlung. Erst wenn Sie darauf klicken, wird der Player von den Servern von Bandcamp geladen. Dabei erhält Bandcamp insbesondere Ihre IP-Adresse, Datum und Uhrzeit, Browser- und Geräteinformationen sowie die Information, dass Sie diese Seite besucht haben. Bandcamp kann dabei Cookies oder ähnliche Technologien auf Ihrem Gerät speichern oder auslesen. Auf die weitere Verarbeitung durch Bandcamp haben wir keinen Einfluss.
+
+Rechtsgrundlage ist Ihre Einwilligung durch den Klick auf „Play“ (Art. 6 Abs. 1 lit. a DSGVO; für den Zugriff auf Ihr Endgerät § 25 Abs. 1 TDDDG). Die Einwilligung gilt nur für den jeweils angeklickten Player und nur für den aktuellen Seitenaufruf; wir speichern Ihre Entscheidung nicht. Sie können sie jederzeit widerrufen, indem Sie die Seite neu laden; der Player wird dann nicht erneut geladen.
+
+**Übermittlung in die USA:** Bandcamp verarbeitet Daten auch in den USA. Bandcamp nennt in seiner Datenschutzerklärung keinen konkreten Übermittlungsmechanismus (etwa eine Zertifizierung nach dem EU-U.S. Data Privacy Framework oder Standardvertragsklauseln). Die Übermittlung erfolgt daher auf Grundlage Ihrer ausdrücklichen Einwilligung (Art. 49 Abs. 1 lit. a DSGVO). Bitte beachten Sie: In den USA besteht möglicherweise kein dem EU-Recht gleichwertiges Datenschutzniveau; insbesondere können US-Behörden unter Umständen auf die Daten zugreifen, ohne dass Ihnen wirksame Rechtsbehelfe zur Verfügung stehen.
+
+Weitere Informationen: [Datenschutzerklärung von Bandcamp](https://bandcamp.com/privacy).
 
 ## 5. Links zu Bandcamp, Instagram und YouTube
 
