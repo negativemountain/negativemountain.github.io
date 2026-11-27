@@ -10,7 +10,7 @@ layout: default
   Text in [square brackets] is a placeholder and is highlighted on the page.
 {%- endcomment -%}
 {%- assign band = site.data.band -%}
-{%- assign releases = site.data.releases.releases -%}
+{%- assign releases = site.data.releases.releases | sort: "date", "first" | reverse -%}
 {%- assign shows = site.data.shows.shows -%}
 {%- assign photos = site.data.photos.photos %}
 
