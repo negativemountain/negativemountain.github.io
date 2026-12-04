@@ -1,14 +1,1 @@
-# Upcoming shows, soonest first. Delete a show after it has happened.
-shows:
-  - date: 2027-01-15
-    city: "[City]"
-    venue: "[Venue name]"
-    with: "[w/ other bands, optional]"
-    link: ""
-    link_label: "[Tickets]"
-  - date: 2027-02-20
-    city: "[City]"
-    venue: "[Venue name]"
-    with: ""
-    link: ""
-    link_label: "[Info]"
+shows: []
