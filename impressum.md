@@ -1,37 +1,30 @@
 ---
-layout: page
 lang: de
+layout: page
 title: Impressum
 permalink: /impressum/
 ---
-
 <!-- Vorübergehend: Der Webmaster (Webmarketing René Lannion) hat zugestimmt, bis die Band eigene Angaben liefert,
      als Anbieter und Verantwortlicher genannt zu werden. Dann Angaben hier und in datenschutz.md ersetzen. Keine Rechtsberatung. -->
 
 ## Angaben gemäß § 5 DDG
 
-Reimund Matiwe  
-Webmarketing René Lannion  
-5, Rue de la Forge  
-22290 Saint Gilles les Bois  
-Frankreich
-
-Handelsregister: 800 836 546 R.C.S. Saint-Brieuc  
-Registergericht: Greffe du Tribunal de Commerce de Saint-Brieuc  
-SIRET: 800 836 546 00021
+Heiko Freyse  
+Sponholzstr. 35  
+12159 Berlin  
+Deutschland
 
 ## Kontakt
 
-E-Mail: [info@gefunden-werden.contact](mailto:info@gefunden-werden.contact)  
-Telefon: +33 9 77 19 91 47 / +49 176 25 28 64 51
+E-Mail: [heiko.freyse@gmail.com](mailto:info@gefunden-werden.contact)  
+Telefon: +49 152 318 618 12
 
 ## Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
 
-Reimund Matiwe  
-Webmarketing René Lannion  
-5, Rue de la Forge  
-22290 Saint Gilles les Bois  
-Frankreich
+Heiko Freyse  
+Sponholzstr. 35  
+12159 Berlin  
+Deutschland
 
 ## Haftung für Links
 
