@@ -1,20 +1,18 @@
 ---
-layout: page
 lang: de
+layout: page
 title: Datenschutzerklärung
 permalink: /datenschutz/
 ---
-
 <!-- Vorübergehend: Verantwortlicher ist der Webmaster (siehe impressum.md), bis die Band eigene Angaben liefert. Keine Rechtsberatung. -->
 
 ## 1. Verantwortlicher
 
-Reimund Matiwe  
-Webmarketing René Lannion  
-5, Rue de la Forge  
-22290 Saint Gilles les Bois  
-Frankreich  
-E-Mail: [info@gefunden-werden.contact](mailto:info@gefunden-werden.contact)
+Heiko Freyse  
+Sponholzstr. 35  
+12159 Berlin  
+Deutschland  
+E-Mail: [heiko.freyse@gmail.com](mailto:info@gefunden-werden.contact)
 
 ## 2. Hosting durch GitHub Pages
 
@@ -28,7 +26,7 @@ Diese Website setzt keine Cookies und verwendet keine Analyse- oder Tracking-Die
 
 ## 4. Bandcamp-Player {#bandcamp}
 
-Auf dieser Website können Sie unsere Musik über einen eingebetteten Player von Bandcamp anhören. Anbieter ist die Bandcamp Ventures LLC, USA (Kontakt laut Bandcamp: support@bandcamp.com).
+Auf dieser Website können Sie unsere Musik über einen eingebetteten Player von Bandcamp anhören. Anbieter ist die Bandcamp Ventures LLC, USA (Kontakt laut Bandcamp: [support@bandcamp.com](mailto:support@bandcamp.com)).
 
 Der Player wird **nicht automatisch** geladen. Stattdessen sehen Sie zunächst nur eine Schaltfläche „Play“; ein Hinweis zur Datenübermittlung steht direkt über den Playern. Erst wenn Sie darauf klicken, wird der Player von den Servern von Bandcamp geladen. Dabei erhält Bandcamp insbesondere Ihre IP-Adresse, Datum und Uhrzeit, Browser- und Geräteinformationen sowie die Information, dass Sie diese Seite besucht haben. Bandcamp kann dabei Cookies oder ähnliche Technologien auf Ihrem Gerät speichern oder auslesen. Auf die weitere Verarbeitung durch Bandcamp haben wir keinen Einfluss.
 
